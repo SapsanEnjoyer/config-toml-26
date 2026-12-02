@@ -1,0 +1,19 @@
+start: binding* value | binding+
+
+binding: NAME ":" value
+
+?value: NUMBER                  -> number
+      | "@" STRING              -> string
+      | "!(" NAME ")"           -> reference
+      | "({" [value ("," value)*] "})"   -> array
+      | "$[" [binding ("," binding)*] "]" -> mapping
+
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+NUMBER: /[+-]?\d+\.?\d*[eE][+-]?\d+/
+LINE_COMMENT: /;[^\r\n]*/
+BLOCK_COMMENT: /(?ms:^\s*=begin[^\S\n]*\n.*?^[^\S\n]*=end(?=[^\S\n]*(?:\n|$)))/
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
