@@ -22,4 +22,5 @@ def parse_document(source):
     except UnexpectedInput as error:
         position = f"строка {error.line}, столбец {error.column}"
         context = error.get_context(source).rstrip()
-        raise ConfigError(f"{position}: ошибка синтаксиса\n{context}") from error
+        message = f"{position}: ошибка синтаксиса\n{context}"
+        raise ConfigError(message) from error
